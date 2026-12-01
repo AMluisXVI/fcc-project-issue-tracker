@@ -1,4 +1,8 @@
-# 🚀 Issue Tracker
+<div align="center">
+
+<img src=".github/readme/header.svg" width="100%" alt="🚀 Issue Tracker"/>
+
+</div>
 
 **FCC Quality Assurance Project**
 
@@ -6,18 +10,18 @@ API de seguimiento de issues agrupados por proyecto (`/api/issues/:project`), co
 
 Issue-tracking API grouped by project (`/api/issues/:project`) with query-string filters. It implements the "Issue Tracker" project of the freeCodeCamp Quality Assurance certificate.
 
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Mocha](https://img.shields.io/badge/Mocha-8D6748?style=for-the-badge&logo=mocha&logoColor=white)
-![Chai](https://img.shields.io/badge/Chai-A30701?style=for-the-badge&logo=chai&logoColor=white)
-![freeCodeCamp](https://img.shields.io/badge/freeCodeCamp-0A0A23?style=for-the-badge&logo=freecodecamp&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-000000?style=flat-square&logo=nodedotjs&logoColor=e6edf3)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=e6edf3)
+![JavaScript](https://img.shields.io/badge/JavaScript-000000?style=flat-square&logo=javascript&logoColor=e6edf3)
+![Mocha](https://img.shields.io/badge/Mocha-000000?style=flat-square&logo=mocha&logoColor=e6edf3)
+![Chai](https://img.shields.io/badge/Chai-000000?style=flat-square&logo=chai&logoColor=e6edf3)
+![freeCodeCamp](https://img.shields.io/badge/freeCodeCamp-000000?style=flat-square&logo=freecodecamp&logoColor=e6edf3)
 [![Tests](https://github.com/AMluisXVI/fcc-project-issue-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/AMluisXVI/fcc-project-issue-tracker/actions/workflows/tests.yml)
-![tests](https://img.shields.io/badge/tests-14%2F14-brightgreen?style=for-the-badge)
+![tests](https://img.shields.io/badge/tests-14%2F14-39d353?style=flat-square&labelColor=000000)
 
----
+<a id="-características--features"></a>
+<img src=".github/readme/s01.svg" width="100%" alt="Características / Features"/>
 
-## 📋 Características / Features
 
 - Creación, consulta, edición y borrado de issues por proyecto.
 - Filtros por cualquier campo (incluido `_id`, `open`, `created_by`, etc.) vía query string en `GET`.
@@ -29,9 +33,9 @@ Issue-tracking API grouped by project (`/api/issues/:project`) with query-string
 - `open` is normalized to boolean (`true`/`false`) in filters and updates.
 - In-memory storage (`Map`) — no database.
 
----
+<a id="-inicio-rápido--quick-start"></a>
+<img src=".github/readme/s02.svg" width="100%" alt="Inicio rápido / Quick Start"/>
 
-## ⚡ Inicio rápido / Quick Start
 
 ```bash
 npm install
@@ -47,18 +51,18 @@ Then open `http://localhost:3000`.
 >
 > 💡 `sample.env` already includes `PORT=3000`. To run the tests, enable `NODE_ENV=test` in `.env`.
 
----
+<a id="-configuración--configuration"></a>
+<img src=".github/readme/s03.svg" width="100%" alt="Configuración / Configuration"/>
 
-## 🛠️ Configuración / Configuration
 
 | 🔧 Variable | 📝 Uso / Usage |
 |----------|-------------|
 | `PORT` | Puerto del servidor (por defecto `3000`) / Server port (default `3000`). |
 | `NODE_ENV=test` | Activa el runner de tests y el endpoint `/_api/get-tests`, que freeCodeCamp usa para leer los resultados / Enables the test runner and the `/_api/get-tests` endpoint used by freeCodeCamp to read results. |
 
----
+<a id="-api"></a>
+<img src=".github/readme/s04.svg" width="100%" alt="API"/>
 
-## 🔌 API
 
 Todos los endpoints usan el proyecto como parte de la ruta y devuelven JSON. / All endpoints use the project as part of the route and return JSON.
 
@@ -142,9 +146,9 @@ Response / Respuesta:
 | `DELETE` sin `_id` | `{"error":"missing _id"}` |
 | `DELETE` con `_id` inexistente / non-existent | `{"error":"could not delete","_id":"..."}` |
 
----
+<a id="-tests--pruebas"></a>
+<img src=".github/readme/s05.svg" width="100%" alt="Tests / Pruebas"/>
 
-## ✅ Tests / Pruebas
 
 ```bash
 npm test
@@ -166,7 +170,9 @@ En cada push y pull request, GitHub Actions ejecuta `npm test` (`.github/workflo
 
 On every push and pull request, GitHub Actions runs `npm test` (`.github/workflows/tests.yml`).
 
-## 📁 Estructura / File structure
+<a id="-estructura--file-structure"></a>
+<img src=".github/readme/s06.svg" width="100%" alt="Estructura / File structure"/>
+
 
 | 📄 Archivo / File | 📝 Descripción |
 |----------------|-------------|
@@ -175,17 +181,30 @@ On every push and pull request, GitHub Actions runs `npm test` (`.github/workflo
 | `tests/2_functional-tests.js` | Functional tests de la API / API functional tests. |
 | `views/issue.html` | Vista de prueba en el navegador / Demo view in the browser. |
 
----
+<a id="-notas-técnicas--technical-notes"></a>
+<img src=".github/readme/s07.svg" width="100%" alt="Notas técnicas / Technical notes"/>
 
-## 💡 Notas técnicas / Technical notes
 
 **ES:** El proyecto sigue la anatomía de los QA projects modernos de fCC: sin base de datos, los datos viven en un `Map` en memoria. Los filtros de `GET` comparan `String(issue[key]) === String(expected)`, y `open` se normaliza de `'true'`/`'false'` a booleano antes de comparar y al actualizar. Los `_id` se generan con `crypto.randomUUID()`. `PUT` solo acepta campos de la lista `EDITABLE_FIELDS`.
 
 **EN:** This project follows the modern fCC QA project anatomy: no database, data lives in an in-memory `Map`. `GET` filters compare `String(issue[key]) === String(expected)`, and `open` is normalized from `'true'`/`'false'` to boolean before comparing and when updating. `_id` values are generated with `crypto.randomUUID()`. `PUT` only accepts fields from the `EDITABLE_FIELDS` list.
 
----
+<a id="-enlaces--links"></a>
+<img src=".github/readme/s08.svg" width="100%" alt="Enlaces / Links"/>
 
-## 🔗 Enlaces / Links
 
-[![Challenge](https://img.shields.io/badge/Challenge-freeCodeCamp-0A0A23?style=for-the-badge&logo=freecodecamp&logoColor=white)](https://www.freecodecamp.org/learn/quality-assurance/quality-assurance-projects/issue-tracker)
-[![Repo](https://img.shields.io/badge/Repo-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AMluisXVI/fcc-project-issue-tracker)
+[![Challenge](https://img.shields.io/badge/Challenge-freeCodeCamp-e6edf3?style=flat-square&logo=freecodecamp&logoColor=e6edf3&labelColor=000000)](https://www.freecodecamp.org/learn/quality-assurance/quality-assurance-projects/issue-tracker)
+[![Repo](https://img.shields.io/badge/Repo-GitHub-e6edf3?style=flat-square&logo=github&logoColor=e6edf3&labelColor=000000)](https://github.com/AMluisXVI/fcc-project-issue-tracker)
+
+<br>
+
+<div align="center">
+
+<a href="https://github.com/AMluisXVI"><img src="https://img.shields.io/badge/MORE_PROJECTS-000000?style=flat-square&logo=github&logoColor=e6edf3"/></a>
+<a href="https://amluisxvi.github.io"><img src="https://img.shields.io/badge/PORTFOLIO-000000?style=flat-square&logo=googlechrome&logoColor=e6edf3"/></a>
+<a href="https://www.linkedin.com/in/amluis16/"><img src="https://img.shields.io/badge/LINKEDIN-000000?style=flat-square&logo=linkedin&logoColor=e6edf3"/></a>
+
+<br><br>
+<img src=".github/readme/footer.svg" width="100%"/>
+
+</div>
